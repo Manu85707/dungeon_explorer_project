@@ -1,27 +1,25 @@
+
 def start_menu():
     print("===== DUNGEON EXPLORER =====")
     print("1. New Game")
     print("2. Load Game")
     print("3. Exit")
     choice = input("Enter your choice: ")
-    print()
-    name = input("Enter your name: ")
-    print(f"Welcome to Dungeon Explorer, {name}!")
-    print("You must survive 10 rooms to escape!")
-    return name
+    return choice
 
-def main_menu(name, health, gold, room):
+def main_menu(player):
     print("===== MAIN MENU =====")
-    print(f"Player: {name}")
-    print(f"Health: {health}")
-    print(f"Gold: {gold}")
-    print(f"Rooms Explored: {room}")
+    print(f"Player: {player["name"]}")
+    print(f"Health: {player["health"]}")
+    print(f"Gold: {player["gold"]}")
+    print(f"Rooms Explored: {player["rooms_explored"]} / 10")
     print("1. Explore Next Room")
     print("2. View Inventory")
     print("3. Use Healing Potion")
     print("4. Save Game")
     print("5. Quit Game")
     choice = input("Enter your choice: ")
+    return choice
 
 
 
