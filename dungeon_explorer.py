@@ -1,6 +1,6 @@
 import random, pickle, os
 
-def start_menu():
+def start_menu():                        #Start up menu. Asks the user whether they want to load a previous game, start a new game, or exit.
     print("===== DUNGEON EXPLORER =====")
     print("1. New Game")
     print("2. Load Game")
@@ -8,13 +8,13 @@ def start_menu():
     choice = input("Enter your choice: ")
     return choice
 
-def save_game(player):
+def save_game(player):                   #Saves player's info, from dictionary, into a binary file.
     with open("dungeon_save.dat", "wb") as file:
         pickle.dump(player, file)
     print("Your game was saved successfully!")
     print()
 
-def load_game():
+def load_game():                         #Loads player's info from previously saved binary file. Only one save can be done at a time.
     if not os.path.exists("dungeon_save.dat"):
         print("No saved game found.")
         return None
@@ -24,14 +24,14 @@ def load_game():
     print()
     return player
 
-def player_info():
+def player_info():                      #Asks player for their name and saves player's stats into dictionary (name, health, gold, rooms explored, and inventory).
     name = input("Enter your name: ")
     player = {"name": name, "health": 100, "gold": 0, "rooms_explored": 0, "inventory": []}
     print(f"Welcome to Dungeon Explorer, {player["name"]}!")
     print("You must survive 10 rooms to escape!")
     return player
 
-def view_inventory(player):
+def view_inventory(player):            #Shows how many healing potions the player has in their inventory.
     print("===== INVENTORY =====")
     if len(player["inventory"]) == 0:
         print("Your inventory is empty")
@@ -41,7 +41,7 @@ def view_inventory(player):
         print(f"Total Items: {len(player["inventory"])}")
     print()
         
-def explore_room(player):
+def explore_room(player):              #Randomly decides which type of encounter the player will have when they choose to explore rooms.
     print("You enter the next room...")
     roll = random.randint(1, 10)
     if roll <= 4:
@@ -55,19 +55,19 @@ def explore_room(player):
     if player["health"] > 0:
         player["rooms_explored"] += 1
 
-def treasure_encounter(player):
+def treasure_encounter(player):      #An encounter that randomly chooses how much gold the player has "found" between 10 and 30.
     treasure = random.randint(10, 30)
     player["gold"] += treasure
     print("You discovered a treasure chest!")
     print(f"You found {treasure} gold!")
     print(f"Total Gold: {player["gold"]}")
 
-def healing_encounter(player):
+def healing_encounter(player):       #An encounter that adds a healing potion into the player's inventory.
     player["inventory"].append("Healing Potion")
     print("You discovered a Healing Potion!")
     print("The potion has been added to your inventory.")
 
-def use_potion(player):
+def use_potion(player):              #Player can choose to use a healing potion if their health is too low.
     old_health = player["health"]
     if len(player["inventory"]) == 0:
         print("There are no Healing Potions in your inventory.")
@@ -83,11 +83,11 @@ def use_potion(player):
         print(f"Healing Potions Remaining: {len(player["inventory"])}")
         print()
 
-def empty_room():
+def empty_room():                     #Another encounter. Nothing happens, player moves on.
     print("You enter a dark, empty room.")
     print("There is nothing here.")
 
-def monster_encounter(player):
+def monster_encounter(player):        #Monster encounter. Randomly picks between 3 monsters, each of them has different health, minimum damage, and maximum damage. Player can choose to attack or escape.
     monsters = [
         {"name": "Goblin", "health": 20, "min_damage": 3, "max_damage": 8},
         {"name": "Skeleton", "health": 30, "min_damage": 5, "max_damage": 10},
@@ -135,7 +135,7 @@ def monster_encounter(player):
         else:
             print("Invalid choice, please try again.")
 
-def show_final_stats(player, won):
+def show_final_stats(player, won):                #Shows final stats once the game is over. Display's "congratulations" if the player wins, or "Game over" if the player looses.
     print("================================")
     if won:
         print("       CONGRATULATIONS!")
@@ -155,7 +155,7 @@ def show_final_stats(player, won):
         print("You Lose!")
     print()
 
-def game_loop(player):
+def game_loop(player):                        #Shows main menu and carries out the player's choice until the game is over.             
     while True:
         choice = main_menu(player)
         print()
@@ -180,7 +180,7 @@ def game_loop(player):
         else:
             print("Invalid choice. Try again.")   
 
-def main_menu(player):
+def main_menu(player):                       #Secondary menu that shows up over and over throughout the game.
     print("===== MAIN MENU =====")
     print(f"Player: {player["name"]}")
     print(f"Health: {player["health"]}")
