@@ -1,3 +1,4 @@
+import random, pickle, os
 
 def start_menu():
     print("===== DUNGEON EXPLORER =====")
@@ -14,6 +15,30 @@ def player_info():
     print("You must survive 10 rooms to escape!")
     return player
 
+def view_inventory(player):
+    print("===== INVENTORY =====")
+    if len(player["inventory"]) == 0:
+        print("Your inventory is empty")
+    else:
+        for i, item in enumerate(player["inventory"], start = 1):
+            print(f"{i}. {item}")
+        print(f"Total Items: {len(player["inventory"])}")
+    print()
+        
+def explore_room(player):
+    print("You enter the next room...")
+    roll = random.randint(1, 10)
+    if roll <= 4:
+        monster_encounter(player)
+    elif roll <= 7:
+        treasure_encounter(player)
+    elif roll <= 9:
+        healing_encounter(player)
+    else:
+        empty_room()
+    if player["health"] > 0:
+        player["rooms_explored"] += 1
+
 def treasure_encounter(player):
     treasure = random.randint(10, 30)
     player["gold"] += treasure
@@ -25,6 +50,22 @@ def healing_encounter(player):
     player["inventory"].append("Healing Potion")
     print("You discovered a Healing Potion!")
     print("The potion has been added to your inventory.")
+
+def use_potion(player):
+    old_health = player["health"]
+    if len(player["inventory"]) == 0:
+        print("There are no Healing Potions in your inventory.")
+    else:
+        player["health"] += 25
+        player["inventory"].remove("Healing Potion")
+        if player["health"] > 100:
+            player["health"] = 100
+        restored = player["health"] - old_health
+        print("You used a Healing Potion!")
+        print(f"Health restored: {restored}")
+        print(f"Current Health: {player["health"]}")
+        print(f"Healing Potions Remaining: {len(player["inventory"])}")
+        print()
 
 def empty_room():
     print("You enter a dark, empty room.")
