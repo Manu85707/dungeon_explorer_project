@@ -195,14 +195,23 @@ def main_menu(player):
     return choice
 
 
-
 def main():
-    start_up = start_menu()
-    health = 100
-    gold = 0
-    room = "0 / 10"
-    main_menu(start_up, health, gold, room)
-
+    while True:
+        choice = start_menu()
+        print()
+        if choice == "1":
+            player = player_info()
+            print()
+            game_loop(player)
+        elif choice == "2":
+            player = load_game()
+            if player != None:
+                game_loop(player)
+        elif choice == "3":
+            print("Goodbye!")
+            break
+        else:
+            print("Invalid choice. Try again.")
 
 
 if __name__ == "__main__":
