@@ -8,6 +8,22 @@ def start_menu():
     choice = input("Enter your choice: ")
     return choice
 
+def save_game(player):
+    with open("dungeon_save.dat", "wb") as file:
+        pickle.dump(player, file)
+    print("Your game was saved successfully!")
+    print()
+
+def load_game():
+    if not os.path.exists("dungeon_save.dat"):
+        print("No saved game found.")
+        return None
+    with open("dungeon_save.dat", "rb") as file:
+        player = pickle.load(file)
+    print(f"Welcome back, {player["name"]}")
+    print()
+    return player
+
 def player_info():
     name = input("Enter your name: ")
     player = {"name": name, "health": 100, "gold": 0, "rooms_explored": 0, "inventory": []}
