@@ -135,6 +135,50 @@ def monster_encounter(player):
         else:
             print("Invalid choice, please try again.")
 
+def show_final_stats(player, won):
+    print("================================")
+    if won:
+        print("       CONGRATULATIONS!")
+    else:
+        print("          GAME OVER")
+    print("================================")
+    if won:
+        print(f"{player["name"]} has escaped the dungeon!")
+    else:
+        print(f"{player["name"]} has fallen in the dungeon.")
+    print(f"Rooms Explored: {player["rooms_explored"]}")
+    print(f"Remaining Health: {player["health"]}")
+    print(f"Total Gold: {player["gold"]}")
+    if won:
+        print("You Win!")
+    else:
+        print("You Lose!")
+    print()
+
+def game_loop(player):
+    while True:
+        choice = main_menu(player)
+        print()
+        if choice == "1":
+            explore_room(player)
+            print()
+            if player["health"] <= 0:
+                show_final_stats(player, False)
+                break
+            if player["rooms_explored"] >= 10:
+                show_final_stats(player, True)
+                break
+        elif choice == "2":
+            view_inventory(player)
+        elif choice == "3":
+            use_potion(player)
+        elif choice == "4":
+            save_game(player)
+        elif choice == "5":
+            print("Goodbye!")
+            break
+        else:
+            print("Invalid choice. Try again.")   
 
 def main_menu(player):
     print("===== MAIN MENU =====")
